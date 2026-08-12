@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Neuer Post - SecureForum</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <h2>SecureForum</h2>
+        <div class="nav-links">
+            <a href="/">🏠</a>
+            <a href="/suche">🔍</a>
+            <a href="/profil/{{ session.username }}">👤 {{ session.username }}</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </nav>
+
+    <main class="auth-container">
+        <div class="auth-box">
+            <h2>Neuen Post erstellen</h2>
+
+            <form method="POST" enctype="multipart/form-data">
+                <input type="file" name="bild" accept="image/*" required>
+                <textarea name="beschreibung" placeholder="Beschreibung..." required></textarea>
+                <button type="submit">Veröffentlichen</button>
+            </form>
+
+            <a href="/">← Zurück</a>
+        </div>
+    </main>
+</body>
+</html>

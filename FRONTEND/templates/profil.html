@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ user[1] }} - SecureForum</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <h2>SecureForum</h2>
+        <div class="nav-links">
+            <a href="/">🏠</a>
+            <a href="/suche">🔍</a>
+            <a href="/post/neu">➕</a>
+            <a href="/profil/{{ session.username }}">👤 {{ session.username }}</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </nav>
+
+    <main class="profil-container">
+
+        <!-- Profil Header -->
+        <div class="profil-header">
+
+            <!-- Profilbild -->
+            <img src="{% if user[4] and user[4] != 'default.jpg' %}/uploads/{{ user[4] }}{% else %}https://via.placeholder.com/150{% endif %}" 
+                 class="profil-bild">
+
+            <!-- Info -->
+            <div class="profil-info">
+
+                <!-- Name + Button -->
+                <div style="display: flex; align-items: center; gap: 20px; margin-bottom: 20px;">
+                    <h2>{{ user[1] }}</h2>
+                    {% if session.username == user[1] %}
+                    <a href="/profil/bearbeiten" class="btn">Profil bearbeiten</a>
+                    {% else %}
+                    <a href="/folgen/{{ user[0] }}" class="btn {% if folgt %}btn-following{% endif %}">
+                        {% if folgt %}Entfolgen{% else %}Folgen{% endif %}
+                    </a>
+                    {% endif %}
+                </div>
+
+                <!-- Stats -->
+                <div class="profil-stats">
+                    <span><strong>{{ posts|length }}</strong> Beiträge</span>
+                    <span><strong>{{ follower }}</strong> Follower</span>
+                    <span><strong>{{ following }}</strong> Folge ich</span>
+                </div>
+
+                <!-- Bio -->
+                {% if user[5] %}
+                <p class="bio" style="margin-top: 12px;">{{ user[5] }}</p>
+                {% endif %}
+
+            </div>
+        </div>
+
+        <!-- Trennlinie -->
+        <div style="border-top: 1px solid #dbdbdb; margin-bottom: 20px;"></div>
+
+        <!-- Posts Grid -->
+        <div class="posts-grid">
+            {% for post in posts %}
+            {% if post[2] %}
+            <div class="grid-item">
+                <img src="/uploads/{{ post[2] }}" class="grid-bild">
+            </div>
+            {% endif %}
+            {% endfor %}
+        </div>
+
+    </main>
+</body>
+</html>

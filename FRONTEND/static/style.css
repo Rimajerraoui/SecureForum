@@ -1,0 +1,510 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #fafafa;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: #262626;
+}
+
+/* ============================================================
+   NAVBAR — wie Instagram
+============================================================ */
+nav {
+    background: white;
+    border-bottom: 1px solid #dbdbdb;
+    padding: 0 20px;
+    height: 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 999;
+}
+
+nav h2 {
+    font-size: 24px;
+    font-family: 'Billabong', 'Georgia', cursive;
+    letter-spacing: 1px;
+    background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.nav-links {
+    display: flex;
+    gap: 22px;
+    align-items: center;
+}
+
+.nav-links a {
+    color: #262626;
+    text-decoration: none;
+    font-size: 22px;
+    transition: 0.2s;
+}
+
+.nav-links a:hover {
+    opacity: 0.6;
+}
+
+/* ============================================================
+   AUTH SEITEN
+============================================================ */
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: #fafafa;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.auth-box {
+    background: white;
+    border: 1px solid #dbdbdb;
+    border-radius: 3px;
+    padding: 40px 40px 20px;
+    width: 350px;
+    text-align: center;
+}
+
+.auth-box h1 {
+    font-size: 36px;
+    font-family: 'Billabong', 'Georgia', cursive;
+    margin-bottom: 20px;
+    background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.auth-box p {
+    color: #8e8e8e;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    line-height: 1.4;
+}
+
+.auth-box input {
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    border: 1px solid #dbdbdb;
+    border-radius: 3px;
+    background: #fafafa;
+    font-size: 13px;
+    outline: none;
+    transition: 0.2s;
+}
+
+.auth-box input:focus {
+    border-color: #a8a8a8;
+    background: white;
+}
+
+.auth-box textarea {
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    border: 1px solid #dbdbdb;
+    border-radius: 3px;
+    background: #fafafa;
+    font-size: 13px;
+    min-height: 100px;
+    resize: vertical;
+    outline: none;
+}
+
+.auth-box button {
+    width: 100%;
+    padding: 8px;
+    background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    color: white;
+    border: none;
+    border-radius: 3px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: 0.2s;
+}
+
+.auth-box button:hover {
+    opacity: 0.9;
+}
+
+.auth-box a {
+    color: #0095f6;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.error-box {
+    background: #ffebee;
+    border: 1px solid #ffcdd2;
+    border-radius: 3px;
+    padding: 10px;
+    margin-bottom: 12px;
+    color: #c62828;
+    font-size: 13px;
+}
+
+.auth-bottom {
+    background: white;
+    border: 1px solid #dbdbdb;
+    border-radius: 3px;
+    padding: 20px;
+    width: 350px;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* ============================================================
+   FEED
+============================================================ */
+.feed-container {
+    max-width: 614px;
+    margin: 70px auto 30px auto;
+    padding: 0;
+}
+
+.post-card {
+    background: white;
+    border: 1px solid #dbdbdb;
+    border-radius: 3px;
+    margin-bottom: 24px;
+    width: 100%;
+}
+
+.post-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+}
+
+.post-header a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #262626;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.profil-mini {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid transparent;
+    background: linear-gradient(white, white) padding-box,
+                linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888) border-box;
+}
+
+.post-bild {
+    width: 100%;
+    max-height: 600px;
+    object-fit: cover;
+}
+
+.post-aktionen {
+    padding: 8px 16px 4px;
+    display: flex;
+    gap: 16px;
+    font-size: 26px;
+}
+
+.post-aktionen a {
+    text-decoration: none;
+    transition: 0.1s;
+}
+
+.post-aktionen a:hover {
+    opacity: 0.6;
+}
+
+.likes-count {
+    padding: 0 16px 4px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.post-info {
+    padding: 4px 16px 8px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.post-info strong {
+    font-weight: 600;
+    margin-right: 4px;
+}
+
+.datum {
+    color: #8e8e8e;
+    font-size: 11px;
+    letter-spacing: 0.2px;
+    text-transform: uppercase;
+    padding: 0 16px 8px;
+}
+
+/* ============================================================
+   KOMMENTARE
+============================================================ */
+.kommentare {
+    border-top: 1px solid #efefef;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.kommentare input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    background: transparent;
+    color: #262626;
+}
+
+.kommentare input::placeholder {
+    color: #8e8e8e;
+}
+
+.kommentare button {
+    background: none;
+    border: none;
+    color: #0095f6;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.kommentare button:hover {
+    color: #00376b;
+}
+
+/* ============================================================
+   PROFIL
+============================================================ */
+.profil-container {
+    max-width: 935px;
+    margin: 80px auto 30px auto;
+    padding: 30px 20px;
+}
+
+.profil-header {
+    display: flex;
+    flex-direction: row;
+    gap: 80px;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.profil-bild {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid transparent;
+    background: linear-gradient(white, white) padding-box,
+                linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888) border-box;
+}
+
+.profil-info h2 {
+    font-size: 28px;
+    font-weight: 300;
+    margin-bottom: 16px;
+}
+
+.profil-stats {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 20px;
+    margin-top: 16px;
+}
+
+.profil-stats span {
+    font-size: 16px;
+    color: #262626;
+}
+
+.profil-stats strong {
+    font-weight: 600;
+}
+
+.profil-info .bio {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #262626;
+}
+
+.btn {
+    display: inline-block;
+    padding: 7px 16px;
+    border: 1px solid #dbdbdb;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #262626;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn:hover {
+    background: #fafafa;
+}
+
+.btn-following {
+    background: #fafafa;
+    color: #262626;
+    border: 1px solid #dbdbdb;
+}
+
+.btn-following:hover {
+    background: #ffebee;
+    border-color: #ffcdd2;
+    color: #c62828;
+}
+
+/* ============================================================
+   POSTS GRID
+============================================================ */
+.posts-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3px;
+    margin-top: 20px;
+    border-top: 1px solid #dbdbdb;
+    padding-top: 20px;
+}
+
+.grid-item {
+    aspect-ratio: 1;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.grid-bild {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.2s;
+}
+
+.grid-item:hover .grid-bild {
+    opacity: 0.7;
+}
+
+/* ============================================================
+   POST NEU
+============================================================ */
+.auth-box label {
+    display: block;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: #8e8e8e;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.auth-box input[type="file"] {
+    background: white;
+    padding: 20px;
+    border: 2px dashed #dbdbdb;
+    border-radius: 3px;
+    text-align: center;
+    cursor: pointer;
+}
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+@media (max-width: 600px) {
+    .feed-container {
+        padding: 0;
+    }
+
+    .post-card {
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+    }
+
+    .profil-header {
+        gap: 30px;
+    }
+
+    .profil-bild {
+        width: 80px;
+        height: 80px;
+    }
+}
+
+
+/* ============================================================
+   SUCHE
+============================================================ */
+.suche-container {
+    max-width: 400px;
+    margin: 80px auto 30px auto;
+    padding: 20px;
+}
+
+.suche-box {
+    background: white;
+    border: 1px solid #dbdbdb;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.suche-input {
+    display: flex;
+    border-bottom: 1px solid #dbdbdb;
+}
+
+.suche-input input {
+    flex: 1;
+    padding: 14px 16px;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    background: #fafafa;
+}
+
+.suche-input button {
+    background: none;
+    border: none;
+    padding: 14px 16px;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.suche-ergebnis {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 16px;
+    text-decoration: none;
+    color: #262626;
+    border-bottom: 1px solid #efefef;
+    transition: 0.2s;
+}
+
+.suche-ergebnis:hover {
+    background: #fafafa;
+}

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Suche - SecureForum</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <h2>SecureForum</h2>
+        <div class="nav-links">
+            <a href="/">🏠</a>
+            <a href="/post/neu">➕</a>
+            <a href="/suche">🔍</a>
+            <a href="/profil/{{ session.username }}">👤 {{ session.username }}</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </nav>
+
+    <main class="suche-container">
+        <div class="suche-box">
+
+            <!-- Suchfeld -->
+            <form method="GET" action="/suche">
+                <div class="suche-input">
+                    <input type="text" name="q" 
+                           placeholder="Suche nach Usern..." 
+                           value="{{ suchbegriff }}"
+                           autofocus>
+                    <button type="submit">🔍</button>
+                </div>
+            </form>
+
+            <!-- Ergebnisse -->
+            {% if ergebnisse %}
+                {% for user in ergebnisse %}
+                <a href="/profil/{{ user[1] }}" class="suche-ergebnis">
+                    <img src="{% if user[2] and user[2] != 'default.jpg' %}/uploads/{{ user[2] }}{% else %}https://via.placeholder.com/44{% endif %}" 
+                         class="profil-mini">
+                    <div>
+                        <p style="font-weight: 600; font-size: 14px;">{{ user[1] }}</p>
+                        <p style="color: #8e8e8e; font-size: 12px;">{{ user[3] or 'Kein Bio' }}</p>
+                    </div>
+                </a>
+                {% endfor %}
+            {% elif suchbegriff %}
+                <p style="text-align: center; color: #8e8e8e; padding: 20px;">
+                    Keine User gefunden für "{{ suchbegriff }}"
+                </p>
+            {% endif %}
+
+        </div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Registrieren - SecureForum</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="auth-container">
+        <div class="auth-box">
+            <h1>SecureForum</h1>
+            <p>Erstelle ein kostenloses Konto!</p>
+
+            {% if error %}
+            <div class="error-box">
+                {{ error }}
+            </div>
+            {% endif %}
+
+            <form method="POST">
+                <input type="text" name="username" placeholder="Benutzername" required>
+                <input type="email" name="email" placeholder="E-Mail" required>
+                <input type="password" name="password" placeholder="Passwort" required>
+                <button type="submit">Registrieren</button>
+            </form>
+
+            <p>Schon ein Konto? <a href="/login">Einloggen</a></p>
+        </div>
+    </main>
+</body>
+</html>

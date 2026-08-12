@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>SecureForum</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <h2>SecureForum</h2>
+        <div class="nav-links">
+            <a href="/">🏠</a>
+            <a href="/suche">🔍</a>
+            <a href="/post/neu">➕</a>
+            <a href="/profil/{{ session.username }}">👤 {{ session.username }}</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </nav>
+
+    <main class="feed-container">
+        {% for post in posts %}
+        <div class="post-card">
+
+            <!-- Profil Header -->
+            <div class="post-header">
+                <a href="/profil/{{ post[4] }}">
+                    <img src="/uploads/{{ post[5] }}" class="profil-mini">
+                    <span>{{ post[4] }}</span>
+                </a>
+            </div>
+
+            <!-- Bild -->
+            {% if post[1] %}
+            <img src="/uploads/{{ post[1] }}" class="post-bild">
+            {% endif %}
+
+            <!-- Aktionen -->
+            <div class="post-aktionen">
+                <a href="/like/{{ post[0] }}">
+                    {% if post[0] in likes_ids %}
+                    ❤️
+                    {% else %}
+                    🤍
+                    {% endif %}
+                </a>
+                <a href="#kommentar-{{ post[0] }}">💬</a>
+                <a href="#">📤</a>
+            </div>
+
+            <!-- Beschreibung -->
+            <div class="post-info">
+                <p><strong>{{ post[4] }}</strong> {{ post[2] }}</p>
+                <p class="datum">{{ post[3] }}</p>
+            </div>
+
+            <!-- Kommentare -->
+            <div class="kommentare" id="kommentar-{{ post[0] }}">
+                <form method="POST" action="/kommentar/{{ post[0] }}">
+                    <input type="text" name="inhalt" placeholder="Kommentar hinzufügen...">
+                    <button type="submit">Senden</button>
+                </form>
+            </div>
+
+        </div>
+        {% endfor %}
+    </main>
+</body>
+</html>
